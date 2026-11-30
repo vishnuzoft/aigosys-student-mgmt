@@ -90,25 +90,7 @@ export class StudentRepository {
      * API 1 (TEACHING DEMO): Multi-Table SQL JOIN
      * Explicitly joins students + enrollments + courses using innerJoin with aliases.
      */
-    async getEnrollmentDetails() {
-        return await this.db
-            .selectFrom('enrollments')
-            .innerJoin('students', 'students.id', 'enrollments.student_id')
-            .innerJoin('courses', 'courses.id', 'enrollments.course_id')
-            .select([
-                'enrollments.id as enrollment_id',
-                'students.id as student_id',
-                'students.name as student_name',
-                'students.email as student_email',
-                'courses.id as course_id',
-                'courses.name as course_name',
-                'courses.fee as course_fee',
-                'enrollments.status as status',
-                'enrollments.enrolled_at as enrolled_at',
-            ])
-            .orderBy('enrollments.enrolled_at', 'desc')
-            .execute();
-    }
+
 
     /**
      * Find single student by ID WITH their enrolled courses

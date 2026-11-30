@@ -36,9 +36,6 @@ export class StudentsService {
      
      * Returns a flat report combining students, courses, and enrollments
      */
-    async getEnrollmentDetails() {
-        return await this.studentRepository.getEnrollmentDetails();
-    }
 
     /**
      * Get student by ID

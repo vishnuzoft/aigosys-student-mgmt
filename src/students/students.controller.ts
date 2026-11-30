@@ -36,10 +36,7 @@ export class StudentsController {
      * Endpoint: GET /students/enrollments
      * Demonstrates Kysely's .innerJoin() across students + courses + enrollments
      */
-    @Get('enrollments')
-    getEnrollmentDetails() {
-        return this.studentsService.getEnrollmentDetails();
-    }
+
 
     @Get(':id')
     getStudentById(@Param('id', ParseIntPipe) id: number) {
