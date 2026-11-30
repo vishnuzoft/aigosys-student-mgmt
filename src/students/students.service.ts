@@ -33,9 +33,20 @@ export class StudentsService {
     */
 
     /**
-     
+     * API 1 (TEACHING DEMO): Multi-Table SQL INNER JOIN
      * Returns a flat report combining students, courses, and enrollments
      */
+    async getEnrollmentDetails() {
+        return await this.studentRepository.getEnrollmentDetails();
+    }
+
+    /**
+     * NEW MULTI-JOIN API: Course Analytics & Revenue Summary
+     * Uses LEFT JOIN + GROUP BY + Aggregates (COUNT, SUM)
+     */
+    async getCoursesSummary() {
+        return await this.studentRepository.getCoursesSummary();
+    }
 
     /**
      * Get student by ID

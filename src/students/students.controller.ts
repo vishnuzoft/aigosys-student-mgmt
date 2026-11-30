@@ -32,11 +32,24 @@ export class StudentsController {
     */
 
     /**
-     * API 1 (TEACHING DEMO): Multi-Table SQL JOIN
+     * API 1 (TEACHING DEMO): Multi-Table SQL INNER JOIN
      * Endpoint: GET /students/enrollments
-     * Demonstrates Kysely's .innerJoin() across students + courses + enrollments
+     * Demonstrates Kysely's .innerJoin() across enrollments + students + courses
      */
+    @Get('enrollments')
+    getEnrollmentDetails() {
+        return this.studentsService.getEnrollmentDetails();
+    }
 
+    /**
+     * API 2 (MULTI-JOIN TEACHING DEMO): Course Analytics & Revenue
+     * Endpoint: GET /students/courses-summary
+     * Demonstrates Kysely's .leftJoin() + .groupBy() + COUNT & SUM aggregates
+     */
+    @Get('courses-summary')
+    getCoursesSummary() {
+        return this.studentsService.getCoursesSummary();
+    }
 
     @Get(':id')
     getStudentById(@Param('id', ParseIntPipe) id: number) {
