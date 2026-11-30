@@ -44,9 +44,7 @@ export class StudentsService {
      * NEW MULTI-JOIN API: Course Analytics & Revenue Summary
      * Uses LEFT JOIN + GROUP BY + Aggregates (COUNT, SUM)
      */
-    async getCoursesSummary() {
-        return await this.studentRepository.getCoursesSummary();
-    }
+
 
     /**
      * Get student by ID
