@@ -46,6 +46,10 @@ export class StudentsController {
      * Endpoint: GET /students/courses-summary
      * Demonstrates Kysely's .leftJoin() + .groupBy() + COUNT & SUM aggregates
      */
+    @Get('courses-summary')
+    getCoursesSummary() {
+        return this.studentsService.getCoursesSummary();
+    }
 
     @Get(':id')
     getStudentById(@Param('id', ParseIntPipe) id: number) {

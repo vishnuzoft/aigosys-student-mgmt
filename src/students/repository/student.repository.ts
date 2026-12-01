@@ -115,7 +115,25 @@ export class StudentRepository {
      * Joins courses -> enrollments -> students using LEFT JOIN + GROUP BY + Aggregations (COUNT, SUM)
      * Demonstrates how LEFT JOIN keeps courses even if they have 0 students enrolled!
      */
-
+    async getCoursesSummary() {
+        return await this.db
+            .selectFrom('courses')
+            .leftJoin('enrollments', 'enrollments.course_id', 'courses.id')
+            .leftJoin('students', 'students.id', 'enrollments.student_id')
+            .select((eb) => [
+                'courses.id as course_id',
+                'courses.name as course_name',
+                'courses.fee as course_fee',
+                eb.fn.count<number>('enrollments.id').as('total_students_enrolled'),
+                eb.fn.coalesce(
+                    eb.fn.sum<number>('courses.fee'),
+                    eb.val(0)
+                ).as('total_revenue'),
+            ])
+            .groupBy(['courses.id', 'courses.name', 'courses.fee'])
+            .orderBy('total_students_enrolled', 'desc')
+            .execute();
+    }
 
     /**
      * Find single student by ID WITH their enrolled courses
